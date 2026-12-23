@@ -64,7 +64,7 @@
         @media print {
             @page { size: A4 portrait; margin: 0mm; }
             body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            .no-print, #ad-timer-modal { display: none !important; }
+            .no-print { display: none !important; }
             [contenteditable="true"]:hover, [contenteditable="true"]:focus { background-color: transparent !important; box-shadow: none !important; }
             #preview-wrapper { height: auto !important; overflow: visible !important; }
             #resume-preview-container { box-shadow: none !important; border: none !important; width: 210mm !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; transform: scale(1) !important; }
@@ -151,15 +151,11 @@
                         <button onclick="loadSelectedSample()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-[11px] px-3 py-1.5 rounded-lg transition" id="btn-load">Load</button>
                     </div>
 
-                    <!-- Instant PDF Export + Ad Button -->
+                    <!-- Instant PDF Export -->
                     <div class="flex items-center space-x-2">
                         <button onclick="triggerExportWithAdTimer()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-file-pdf"></i>
                             <span id="btn-download-pdf">Download PDF</span>
-                        </button>
-                        <button onclick="openAdModal()" class="bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition" title="Open Montage / Ad Panel">
-                            <i class="fa-solid fa-ad"></i>
-                            <span>Ad</span>
                         </button>
                     </div>
                 </div>
@@ -297,33 +293,11 @@
         </footer>
     </div>
 
-    <!-- MONTAGE / AD MODAL -->
-    <div id="ad-timer-modal" class="fixed inset-0 bg-slate-950/65 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm no-print">
-        <div class="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-5 text-center space-y-3 shadow-2xl border border-slate-200">
-            <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-xl mx-auto">
-                <i class="fa-solid fa-ad"></i>
-            </div>
-            <h3 class="text-base font-bold">Montage / Ad Panel</h3>
-            <p class="text-xs text-slate-600">Your PDF is ready. Trigger print below or close this panel.</p>
-
-            <div id="montag-ad-container" class="my-2 min-h-[70px] flex items-center justify-center bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-400 p-2 overflow-hidden">
-                <span class="text-slate-400 text-[10px]">Sponsored</span>
-            </div>
-
-            <div class="text-xs font-bold text-teal-700" id="timer-countdown">Ready for A4 PDF</div>
-            <div class="flex gap-2">
-                <button onclick="printFromModal()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 rounded-xl text-xs">Print PDF</button>
-                <button onclick="closeAdModal()" class="flex-1 bg-slate-900 text-white font-semibold py-2 rounded-xl text-xs">Close</button>
-            </div>
-        </div>
-    </div>
-
     <!-- SCRIPT ENGINE -->
     <script>
         const currentLang = 'en';
         let activeLayoutId = 1;
         let zoomLevel = 1;
-        let adCountdownInterval = null;
         const STORAGE_KEY = 'rresume_en_draft_v1';
 
         let resumeData = {
@@ -648,41 +622,8 @@
         function zoomResume(dir) { zoomLevel = Math.max(0.35, Math.min(1.4, Number((zoomLevel + (dir * 0.1)).toFixed(2)))); applyPreviewScale(); }
         function resetZoom() { autoScalePreview(); }
 
-        // Montage / Ad hook preserved
-        function injectMontagContainer() {
-            const container = document.getElementById('montag-ad-container');
-            if (!container) return;
-            container.dataset.montagReady = 'true';
-        }
-
-        // Direct print without modal blocking Print Preview
-        function runImmediateDownloadFlow() {
-            injectMontagContainer();
-            closeAdModal();
-            window.print();
-        }
-
         function triggerExportWithAdTimer() {
-            runImmediateDownloadFlow();
-        }
-
-        function openAdModal() {
-            injectMontagContainer();
-            const modal = document.getElementById('ad-timer-modal');
-            const countdownEl = document.getElementById('timer-countdown');
-            if (countdownEl) countdownEl.innerText = 'Ready for A4 PDF';
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        function printFromModal() {
-            closeAdModal();
-            setTimeout(() => window.print(), 50);
-        }
-
-        function closeAdModal() {
-            if (adCountdownInterval) clearInterval(adCountdownInterval);
-            const modal = document.getElementById('ad-timer-modal');
-            if (modal) modal.classList.add('hidden');
+            window.print();
         }
 
         window.addEventListener('resize', autoScalePreview);
