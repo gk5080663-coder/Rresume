@@ -65,16 +65,65 @@
         [contenteditable="true"]:hover { background-color: rgba(13, 148, 136, 0.08); box-shadow: 0 0 0 1px dashed var(--accent-main); }
         [contenteditable="true"]:focus { background-color: rgba(13, 148, 136, 0.14); box-shadow: 0 0 0 2px var(--accent-main); padding: 0 4px; }
 
+        .rresume-ad-hidden {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
         @media print {
             @page { size: A4 portrait; margin: 0mm; }
-            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body > *:not(#app-workspace-view),
             .no-print,
+            iframe,
             [id*="nap5k"],
             [class*="nap5k"],
-            iframe[src*="nap5k"] { display: none !important; }
-            [contenteditable="true"]:hover, [contenteditable="true"]:focus { background-color: transparent !important; box-shadow: none !important; }
-            #preview-wrapper { height: auto !important; overflow: visible !important; }
-            #resume-preview-container { box-shadow: none !important; border: none !important; width: 210mm !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; transform: scale(1) !important; }
+            [data-zone],
+            .rresume-ad-hidden {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            #app-workspace-view,
+            #app-workspace-view > div,
+            main,
+            main > div,
+            #preview-wrapper {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                transform: none !important;
+            }
+            [contenteditable="true"]:hover,
+            [contenteditable="true"]:focus {
+                background-color: transparent !important;
+                box-shadow: none !important;
+            }
+            #resume-preview-container {
+                display: block !important;
+                position: static !important;
+                box-shadow: none !important;
+                border: none !important;
+                width: 210mm !important;
+                max-width: 210mm !important;
+                min-height: 297mm !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
@@ -629,30 +678,64 @@
         function zoomResume(dir) { zoomLevel = Math.max(0.35, Math.min(1.4, Number((zoomLevel + (dir * 0.1)).toFixed(2)))); applyPreviewScale(); }
         function resetZoom() { autoScalePreview(); }
 
-        function triggerExportWithAdTimer() {
-            const removedNodes = [];
-            document.querySelectorAll('body > *').forEach(el => {
+        function hideExternalAdNodes() {
+            const resumeContainer = document.getElementById('resume-preview-container');
+            const hiddenList = [];
+
+            const markHidden = (el) => {
+                if (!el || el.classList.contains('rresume-ad-hidden')) return;
+                el.classList.add('rresume-ad-hidden');
+                hiddenList.push(el);
+            };
+
+            // 1. Non-app direct children of body (floating push ads, injected wrappers)
+            Array.from(document.body.children).forEach(el => {
                 const id = el.id || '';
                 const isApp = id === 'landing-page-view' || id === 'app-workspace-view' || el.tagName === 'SCRIPT';
-                if (!isApp) {
-                    removedNodes.push({ parent: el.parentNode, next: el.nextSibling, el });
-                    el.remove();
+                if (!isApp) markHidden(el);
+            });
+
+            // 2. Any iframe or nap5k/zone-tagged nodes outside resume preview
+            document.querySelectorAll('iframe, [id*="nap5k"], [class*="nap5k"], [data-zone]').forEach(el => {
+                if (resumeContainer && resumeContainer.contains(el)) return;
+                markHidden(el);
+            });
+
+            // 3. High-z-index fixed/sticky overlays outside navbar & resume
+            document.querySelectorAll('div, section, aside').forEach(el => {
+                if (el.id === 'app-workspace-view' || el.id === 'landing-page-view') return;
+                if (el.closest('header') || (resumeContainer && resumeContainer.contains(el))) return;
+                const style = window.getComputedStyle(el);
+                const z = parseInt(style.zIndex, 10) || 0;
+                if ((style.position === 'fixed' || style.position === 'sticky') && z >= 50) {
+                    markHidden(el);
                 }
             });
 
+            return () => {
+                hiddenList.forEach(el => el.classList.remove('rresume-ad-hidden'));
+            };
+        }
+
+        function triggerExportWithAdTimer() {
+            const restoreAds = hideExternalAdNodes();
             let restored = false;
-            const restore = () => {
+
+            const cleanup = () => {
                 if (restored) return;
                 restored = true;
-                removedNodes.forEach(({ parent, next, el }) => {
-                    if (parent) parent.insertBefore(el, next);
-                });
-                window.removeEventListener('afterprint', restore);
+                restoreAds();
+                window.removeEventListener('afterprint', cleanup);
             };
-            window.addEventListener('afterprint', restore);
 
-            window.print();
-            setTimeout(restore, 2000);
+            window.addEventListener('afterprint', cleanup);
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    window.print();
+                    setTimeout(cleanup, 2500);
+                }, 80);
+            });
         }
 
         window.addEventListener('resize', autoScalePreview);
