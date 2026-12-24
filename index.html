@@ -68,9 +68,10 @@
         @media print {
             @page { size: A4 portrait; margin: 0mm; }
             body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            body > *:not(#app-workspace-view) { display: none !important; }
-            iframe { display: none !important; }
-            .no-print { display: none !important; }
+            .no-print,
+            [id*="nap5k"],
+            [class*="nap5k"],
+            iframe[src*="nap5k"] { display: none !important; }
             [contenteditable="true"]:hover, [contenteditable="true"]:focus { background-color: transparent !important; box-shadow: none !important; }
             #preview-wrapper { height: auto !important; overflow: visible !important; }
             #resume-preview-container { box-shadow: none !important; border: none !important; width: 210mm !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; transform: scale(1) !important; }
@@ -629,73 +630,29 @@
         function resetZoom() { autoScalePreview(); }
 
         function triggerExportWithAdTimer() {
-            const source = document.getElementById('resume-preview-container');
-            if (!source) { window.print(); return; }
-
-            // जुना print iframe असेल तर काढून टाका
-            const oldFrame = document.getElementById('rresume-print-frame');
-            if (oldFrame) oldFrame.remove();
-
-            // Page वर injected झालेले nap5k / floating ad nodes तात्पुरते लपवा
-            const hiddenAds = [];
+            const removedNodes = [];
             document.querySelectorAll('body > *').forEach(el => {
-                if (el.id !== 'landing-page-view' && el.id !== 'app-workspace-view' && el.tagName !== 'SCRIPT') {
-                    hiddenAds.push({ el, prevDisplay: el.style.display });
-                    el.style.display = 'none';
+                const id = el.id || '';
+                const isApp = id === 'landing-page-view' || id === 'app-workspace-view' || el.tagName === 'SCRIPT';
+                if (!isApp) {
+                    removedNodes.push({ parent: el.parentNode, next: el.nextSibling, el });
+                    el.remove();
                 }
             });
 
-            const iframe = document.createElement('iframe');
-            iframe.id = 'rresume-print-frame';
-            iframe.style.position = 'fixed';
-            iframe.style.right = '0';
-            iframe.style.bottom = '0';
-            iframe.style.width = '0';
-            iframe.style.height = '0';
-            iframe.style.border = '0';
-            iframe.style.visibility = 'hidden';
-            document.body.appendChild(iframe);
-
-            const doc = iframe.contentWindow.document;
-            const styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
-                .filter(el => !el.href || !el.href.includes('nap5k'))
-                .map(el => el.outerHTML)
-                .join('\n');
-
-            const cleanClone = source.cloneNode(true);
-            cleanClone.removeAttribute('id');
-            cleanClone.style.transform = 'scale(1)';
-            cleanClone.style.transformOrigin = 'top left';
-            cleanClone.style.width = '210mm';
-            cleanClone.style.minHeight = '297mm';
-            cleanClone.style.margin = '0';
-            cleanClone.style.border = 'none';
-            cleanClone.style.boxShadow = 'none';
-
-            doc.open();
-            doc.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">${styles}<style>
-                @page { size: A4 portrait; margin: 0mm; }
-                html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                [contenteditable="true"] { background: transparent !important; box-shadow: none !important; }
-            </style></head><body>${cleanClone.outerHTML}</body></html>`);
-            doc.close();
-
-            let cleaned = false;
-            const cleanup = () => {
-                if (cleaned) return;
-                cleaned = true;
-                hiddenAds.forEach(({ el, prevDisplay }) => { el.style.display = prevDisplay; });
-                setTimeout(() => {
-                    if (iframe && iframe.parentNode) iframe.remove();
-                }, 500);
+            let restored = false;
+            const restore = () => {
+                if (restored) return;
+                restored = true;
+                removedNodes.forEach(({ parent, next, el }) => {
+                    if (parent) parent.insertBefore(el, next);
+                });
+                window.removeEventListener('afterprint', restore);
             };
+            window.addEventListener('afterprint', restore);
 
-            iframe.contentWindow.onafterprint = cleanup;
-            setTimeout(() => {
-                iframe.contentWindow.focus();
-                iframe.contentWindow.print();
-                setTimeout(cleanup, 1500);
-            }, 250);
+            window.print();
+            setTimeout(restore, 2000);
         }
 
         window.addEventListener('resize', autoScalePreview);
