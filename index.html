@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags & Keywords -->
+    <title>Rresume - English Resume Builder | ATS CV Maker</title>
+    <meta name="description" content="Create a clean, ATS-friendly English resume or CV with Rresume. Choose from 8 layouts and formats like Hybrid, Chronological, Functional, Fresher, Executive, and ATS with instant A4 PDF export.">
+    <meta name="keywords" content="Rresume, resume builder, free resume maker, ATS resume builder, CV maker online, hybrid resume format, chronological resume, functional resume, fresher resume format, executive resume, academic CV, job application CV, A4 PDF resume, instant resume download">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="U-TV8X7rnACKty5AZAt7tafkK_2mhA4S2E4TvMJL5-w" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0f172a',
+                        surface: '#f8fafc',
+                        accent: {
+                            DEFAULT: '#0d9488',
+                            dark: '#0f766e',
+                            soft: '#f0fdfa',
+                            border: '#99f6e4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --surface-bg: #f1f5f9;
+            --surface-card: #ffffff;
+            --ink-primary: #0f172a;
+            --accent-main: #0d9488;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            background-color: var(--surface-bg);
+            color: var(--ink-primary);
+        }
+        .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+
+        [contenteditable="true"] { outline: none; border-radius: 4px; transition: background-color 0.15s, box-shadow 0.15s; cursor: text; }
+        [contenteditable="true"]:hover { background-color: rgba(13, 148, 136, 0.08); box-shadow: 0 0 0 1px dashed var(--accent-main); }
+        [contenteditable="true"]:focus { background-color: rgba(13, 148, 136, 0.14); box-shadow: 0 0 0 2px var(--accent-main); padding: 0 4px; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0mm; }
+            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .no-print { display: none !important; }
+            [contenteditable="true"]:hover, [contenteditable="true"]:focus { background-color: transparent !important; box-shadow: none !important; }
+            #preview-wrapper { height: auto !important; overflow: visible !important; }
+            #resume-preview-container { box-shadow: none !important; border: none !important; width: 210mm !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; transform: scale(1) !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#f1f5f9] text-slate-900 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- 1. LANDING PAGE -->
+    <div id="landing-page-view" class="w-full min-h-screen flex flex-col justify-between bg-gradient-to-b from-slate-50 via-white to-teal-50/40 text-slate-900">
+        <header class="max-w-7xl w-full mx-auto px-5 py-4 flex justify-between items-center bg-white/85 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center font-extrabold text-lg text-teal-400 shadow-sm">R</div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900">Rresume</h1>
+                    <p class="text-[11px] text-teal-700 font-semibold">English Resume & CV Studio</p>
+                </div>
+            </div>
+            <button onclick="startApp()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+                <i class="fa-solid fa-pen-nib mr-1.5"></i> Start Building
+            </button>
+        </header>
+
+        <main class="max-w-5xl mx-auto px-5 py-16 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 px-4 py-1.5 rounded-full text-teal-800 text-xs font-bold">
+                <i class="fa-solid fa-sparkles"></i> English-Only • 8 Layouts • Instant PDF Export
+            </div>
+            <h2 class="font-editorial text-4xl sm:text-6xl font-bold tracking-tight leading-tight text-slate-900">
+                Sharp English Resumes, <span class="text-teal-600">Built for Interviews</span>
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Reverse-chronological, skills-based, hybrid, fresher, executive, academic CV, and ATS-ready layouts with live inline editing and immediate A4 PDF download.
+            </p>
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+                <button onclick="startApp()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-md transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right text-teal-400"></i> Open Editor
+                </button>
+            </div>
+        </main>
+
+        <footer class="text-center py-5 text-xs text-slate-500 border-t border-slate-200 bg-white">
+            <p>© 2026 Rresume. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- 2. MAIN APP WORKSPACE -->
+    <div id="app-workspace-view" class="hidden min-h-screen flex flex-col justify-between">
+        <div>
+            <!-- NAVBAR -->
+            <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md no-print border-b border-slate-800">
+                <div class="max-w-[1440px] mx-auto px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center space-x-2.5 cursor-pointer" onclick="goToHome()">
+                        <div class="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center font-black text-base text-slate-950">R</div>
+                        <div>
+                            <h1 class="text-base font-extrabold tracking-tight flex items-center gap-1.5 text-white">
+                                Rresume <span class="bg-teal-500/15 text-teal-300 text-[10px] px-1.5 py-0.5 rounded-full border border-teal-500/30">EN</span>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Format + Industry Selector -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+                        <select id="resume-type-select" onchange="updateResume()" class="bg-slate-900 text-[11px] text-teal-300 font-semibold border border-slate-700 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-teal-400 outline-none">
+                            <option value="all">Standard Resume</option>
+                            <option value="chronological">Reverse-Chronological</option>
+                            <option value="functional">Skills-Based</option>
+                            <option value="hybrid">Hybrid Format</option>
+                            <option value="fresher">Fresher / Campus</option>
+                            <option value="executive">Leadership / Manager</option>
+                            <option value="academic">Academic CV</option>
+                            <option value="ats">Plain ATS</option>
+                        </select>
+
+                        <select id="sample-profile-select" class="bg-slate-900 text-[11px] text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-teal-400 outline-none max-w-[150px] sm:max-w-none">
+                            <option value="all">General</option>
+                            <option value="finance">Finance & Banking</option>
+                            <option value="fresher">Fresher / Graduate</option>
+                            <option value="software">Software & IT</option>
+                            <option value="marketing">Marketing & Sales</option>
+                            <option value="hr">HR & Operations</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="executive">Management</option>
+                        </select>
+                        <button onclick="loadSelectedSample()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-[11px] px-3 py-1.5 rounded-lg transition" id="btn-load">Load</button>
+                    </div>
+
+                    <!-- Instant PDF Export -->
+                    <div class="flex items-center space-x-2">
+                        <button onclick="triggerExportWithAdTimer()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span id="btn-download-pdf">Download PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN SPLIT-SCREEN CONTAINER -->
+            <main class="max-w-[1440px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 mt-1">
+                <!-- Left: Form & Tabs -->
+                <div class="lg:col-span-6 xl:col-span-5 space-y-3 no-print">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="flex border-b border-slate-200 bg-slate-50 text-[11px] overflow-x-auto">
+                            <button onclick="switchFormTab('personal')" id="tab-btn-personal" class="px-3 py-2.5 font-bold border-b-2 border-teal-600 text-teal-700 whitespace-nowrap"><i class="fa-solid fa-user mr-1"></i> Personal</button>
+                            <button onclick="switchFormTab('experience')" id="tab-btn-experience" class="px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap"><i class="fa-solid fa-briefcase mr-1"></i> Experience</button>
+                            <button onclick="switchFormTab('education')" id="tab-btn-education" class="px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap"><i class="fa-solid fa-graduation-cap mr-1"></i> Education</button>
+                            <button onclick="switchFormTab('skills')" id="tab-btn-skills" class="px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap"><i class="fa-solid fa-code mr-1"></i> Skills</button>
+                            <button onclick="switchFormTab('more')" id="tab-btn-more" class="px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap"><i class="fa-solid fa-plus-circle mr-1"></i> Projects</button>
+                        </div>
+
+                        <div class="p-4 space-y-3">
+                            <!-- Personal Tab -->
+                            <div id="form-tab-personal" class="space-y-3">
+                                <div class="flex items-center gap-3 p-2.5 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                                    <div class="w-12 h-12 rounded-full bg-slate-200 border flex items-center justify-center overflow-hidden shrink-0">
+                                        <img id="photo-preview" class="w-full h-full object-cover hidden" alt="Photo">
+                                        <i id="photo-placeholder" class="fa-solid fa-user text-base text-slate-400"></i>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Profile Photo</label>
+                                        <div class="flex gap-2">
+                                            <input type="file" id="photo-input" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+                                            <button onclick="document.getElementById('photo-input').click()" class="bg-slate-900 text-white text-[11px] px-2.5 py-1 rounded-lg font-semibold">Select</button>
+                                            <button onclick="removePhoto()" class="text-[11px] text-rose-600 hover:underline font-medium">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Full Name</label><input type="text" id="inp-fullname" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></div>
+                                    <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Job Title</label><input type="text" id="inp-jobtitle" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Email</label><input type="email" id="inp-email" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></div>
+                                    <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Phone</label><input type="text" id="inp-phone" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Location</label><input type="text" id="inp-location" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></div>
+                                    <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Website / GitHub</label><input type="text" id="inp-linkedin" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></div>
+                                </div>
+                                <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Summary</label><textarea id="inp-summary" rows="2" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:border-teal-500 outline-none"></textarea></div>
+                            </div>
+
+                            <!-- Experience Tab -->
+                            <div id="form-tab-experience" class="space-y-3 hidden">
+                                <div class="flex justify-between items-center"><h3 class="font-bold text-xs text-slate-800">Work Experience</h3><button onclick="addExperience()" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] px-2.5 py-1 rounded-lg font-semibold">+ Add</button></div>
+                                <div id="experience-list" class="space-y-2.5"></div>
+                            </div>
+
+                            <!-- Education Tab -->
+                            <div id="form-tab-education" class="space-y-3 hidden">
+                                <div class="flex justify-between items-center"><h3 class="font-bold text-xs text-slate-800">Education</h3><button onclick="addEducation()" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] px-2.5 py-1 rounded-lg font-semibold">+ Add</button></div>
+                                <div id="education-list" class="space-y-2.5"></div>
+                            </div>
+
+                            <!-- Skills Tab -->
+                            <div id="form-tab-skills" class="space-y-3 hidden">
+                                <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Skills (comma separated)</label><input type="text" id="inp-skills" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl"></div>
+                                <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Interests (comma separated)</label><input type="text" id="inp-interests" oninput="updateResume()" class="w-full text-xs p-2 border border-slate-200 rounded-xl"></div>
+                                <div class="pt-2 border-t border-slate-100">
+                                    <label class="block text-[11px] font-semibold text-slate-700 mb-1.5">Spoken Languages</label>
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 p-1.5 rounded-lg border border-slate-200"><input type="checkbox" value="English" checked onchange="updateResume()" class="lang-chk"> English</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 p-1.5 rounded-lg border border-slate-200"><input type="checkbox" value="Hindi" checked onchange="updateResume()" class="lang-chk"> Hindi</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 p-1.5 rounded-lg border border-slate-200"><input type="checkbox" value="Marathi" onchange="updateResume()" class="lang-chk"> Marathi</label>
+                                        <label class="flex items-center gap-1.5 text-xs bg-slate-50 p-1.5 rounded-lg border border-slate-200"><input type="checkbox" value="Kannada" onchange="updateResume()" class="lang-chk"> Kannada</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Projects Tab -->
+                            <div id="form-tab-more" class="space-y-3 hidden">
+                                <div class="flex justify-between items-center"><h3 class="font-bold text-xs text-slate-800">Projects</h3><button onclick="addProject()" class="bg-teal-600 hover:bg-teal-700 text-white text-[11px] px-2.5 py-1 rounded-lg font-semibold">+ Add</button></div>
+                                <div id="projects-list" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic ATS Score Card -->
+                    <div class="bg-white text-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-teal-600"></i> ATS Readiness Score</span>
+                            <span id="ats-score-badge" class="bg-teal-50 text-teal-800 border border-teal-200 font-black text-[11px] px-2 py-0.5 rounded-full">100%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2"><div id="ats-progress-bar" class="bg-teal-600 h-2 rounded-full transition-all" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Right: Layout Buttons Strip + Live Preview -->
+                <div class="lg:col-span-6 xl:col-span-7 flex flex-col items-center w-full space-y-3">
+                    <div class="w-full max-w-[210mm] bg-white rounded-2xl shadow-sm border border-slate-200 p-3 no-print">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-palette text-teal-600"></i> 8 Pro Layouts
+                            </h2>
+                            <span class="text-[10px] bg-teal-50 text-teal-800 border border-teal-200 font-bold px-2.5 py-0.5 rounded-full" id="active-template-badge">1. Combined</span>
+                        </div>
+                        <div id="template-gallery-container" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="w-full max-w-[210mm] bg-white rounded-2xl shadow-sm border border-slate-200 p-2.5 flex flex-wrap justify-between items-center gap-2 text-xs no-print">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                            <span class="font-bold text-slate-700 text-[11px]">Live Preview</span>
+                            <span id="active-type-pill" class="bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">Standard Resume</span>
+                            <span class="bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full text-[10px]">
+                                <i class="fa-solid fa-pen-to-square"></i> Tap text to edit
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="zoomResume(1)" class="hover:text-teal-600 p-1" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                            <button onclick="zoomResume(-1)" class="hover:text-teal-600 p-1" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <button onclick="resetZoom()" class="hover:text-teal-600 p-1" title="Fit to Screen"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="preview-wrapper" class="w-full overflow-hidden flex justify-center items-start pb-4">
+                        <div id="resume-preview-container" class="bg-white shadow-xl transition-transform duration-200 transform origin-top border border-slate-200 shrink-0" style="width: 210mm; min-height: 297mm;">
+                            <div id="resume-render-target" class="w-full min-h-[297mm]"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="bg-white text-slate-500 text-[11px] py-4 border-t border-slate-200 no-print text-center">
+            <p>© 2026 Rresume. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- SCRIPT ENGINE -->
+    <script>
+        const currentLang = 'en';
+        let activeLayoutId = 1;
+        let zoomLevel = 1;
+        const STORAGE_KEY = 'rresume_en_draft_v1';
+
+        let resumeData = {
+            photo: '',
+            fullname: 'Rohan Kulkarni',
+            jobtitle: 'Senior Software & Full-Stack Engineer',
+            email: 'rohan.kulkarni@rresume.com',
+            phone: '+91 98765 43210',
+            location: 'Pune, Maharashtra, India',
+            linkedin: 'github.com/rohankulkarni',
+            summary: 'Full-stack engineer with 6+ years of experience building web apps, APIs, and internal tools. Comfortable owning features from database design to production deployment.',
+            skills: ['Python', 'JavaScript', 'Node.js', 'React.js', 'Flask', 'Tailwind CSS', 'SQL & NoSQL', 'REST APIs', 'Git & GitHub', 'AWS Cloud', 'Docker', 'Agile'],
+            interests: ['Open Source', 'System Design', 'UI Craft'],
+            languages: ['English', 'Hindi'],
+            experiences: [
+                { role: 'Lead Software Engineer', company: 'TechNova Solutions Ltd.', duration: '2023 - Present', details: 'Maintained core SaaS modules for 1M+ users; cut slow SQL queries and added Redis caching.' },
+                { role: 'Full-Stack Developer', company: 'Alpha Web Innovations', duration: '2021 - 2023', details: 'Built React interfaces, checkout flows, and REST integrations.' },
+                { role: 'Junior Python Developer', company: 'DataCore Systems', duration: '2019 - 2021', details: 'Wrote ETL scripts, automated reports, and fixed production bugs.' }
+            ],
+            education: [
+                { degree: 'Master of Computer Applications (MCA)', school: 'University of Pune', duration: '2017 - 2019' },
+                { degree: 'Bachelor of Science in Information Technology', school: 'Mumbai University', duration: '2014 - 2017' }
+            ],
+            projects: [
+                { title: 'Rresume Builder', desc: 'English CV editor with 8 layouts, direct text edits, and instant A4 print support.' },
+                { title: 'Commerce Metrics Board', desc: 'Internal dashboard tracking traffic, conversions, and order revenue.' }
+            ]
+        };
+
+        const proLayouts = [
+            { id: 1, name: '1. Combined', primary: '#0d9488', accent: '#2dd4bf', light: '#f0fdfa', dark: '#0f172a', mode: 'classic' },
+            { id: 2, name: '2. Editorial', primary: '#1e293b', accent: '#0d9488', light: '#f8fafc', dark: '#0f172a', mode: 'editorial' },
+            { id: 3, name: '3. Hybrid', primary: '#0f766e', accent: '#5eead4', light: '#f8fafc', dark: '#0f172a', mode: 'split' },
+            { id: 4, name: '4. DevOps', primary: '#0284c7', accent: '#38bdf8', light: '#f0f9ff', dark: '#0f172a', mode: 'banner' },
+            { id: 5, name: '5. Minimalist', primary: '#334155', accent: '#94a3b8', light: '#ffffff', dark: '#334155', mode: 'swiss' },
+            { id: 6, name: '6. Sidebar', primary: '#0f172a', accent: '#14b8a6', light: '#f1f5f9', dark: '#0f172a', mode: 'sidebar' },
+            { id: 7, name: '7. Timeline', primary: '#0d9488', accent: '#06b6d4', light: '#f0fdfa', dark: '#134e4a', mode: 'timeline' },
+            { id: 8, name: '8. Executive', primary: '#312e81', accent: '#6366f1', light: '#eef2ff', dark: '#1e1b4b', mode: 'cards' }
+        ];
+
+        const samples = {
+            all: { fullname: "Rohan Kulkarni", jobtitle: "Senior Software & Full-Stack Engineer", location: "Pune, Maharashtra, India", summary: "Full-stack engineer with 6+ years of experience building web apps, APIs, and internal tools." },
+            finance: { fullname: "Rohan Kulkarni", jobtitle: "Financial Analyst & Accountant", location: "Mumbai, Maharashtra", summary: "Finance specialist handling budgets, MIS reporting, and statutory audits." },
+            fresher: { fullname: "Alex Morgan", jobtitle: "Recent Graduate", location: "Pune, Maharashtra", summary: "Computer science graduate looking for entry-level engineering roles." },
+            software: { fullname: "Jordan Lee", jobtitle: "Software Engineer", location: "Bengaluru, Karnataka", summary: "Backend and frontend developer focused on reliable releases." },
+            marketing: { fullname: "Taylor Smith", jobtitle: "Digital Marketer", location: "Hyderabad, Telangana", summary: "Performance marketer managing search, content, and funnel metrics." },
+            hr: { fullname: "Morgan Davis", jobtitle: "HR Specialist", location: "Chennai, Tamil Nadu", summary: "Recruiter and people-ops coordinator for growing teams." },
+            healthcare: { fullname: "Dr. Sneha Patil", jobtitle: "Healthcare Specialist", location: "Nagpur, Maharashtra", summary: "Clinician experienced in outpatient care and records management." },
+            executive: { fullname: "Pat Taylor", jobtitle: "Operations Manager", location: "New Delhi, Delhi", summary: "Operations lead managing multi-city delivery and vendor SLAs." }
+        };
+
+        const labels = {
+            secExp: "WORK EXPERIENCE",
+            secEdu: "EDUCATION",
+            secSkills: "SKILLS",
+            secLang: "LANGUAGES",
+            secProj: "PROJECTS"
+        };
+
+        function saveDraft() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeLayoutId, resumeData })); } catch (_) {}
+        }
+
+        function loadDraft() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed.resumeData) resumeData = { ...resumeData, ...parsed.resumeData };
+                if (parsed.activeLayoutId) activeLayoutId = parsed.activeLayoutId;
+                return true;
+            } catch (_) { return false; }
+        }
+
+        function computeATSScore() {
+            let score = 0;
+            if (resumeData.fullname.trim().length > 2) score += 15;
+            if (resumeData.jobtitle.trim().length > 2) score += 15;
+            if (resumeData.email.includes('@')) score += 10;
+            if (resumeData.summary.trim().length > 40) score += 20;
+            if (resumeData.skills.length >= 5) score += 15;
+            if (resumeData.experiences.length >= 1) score += 15;
+            if (resumeData.education.length >= 1) score += 10;
+            return Math.min(100, score);
+        }
+
+        function updateATSUi() {
+            const score = computeATSScore();
+            const badge = document.getElementById('ats-score-badge');
+            const bar = document.getElementById('ats-progress-bar');
+            if (badge) badge.innerText = `${score}%`;
+            if (bar) bar.style.width = `${score}%`;
+        }
+
+        function autoScalePreview() {
+            const wrapper = document.getElementById('preview-wrapper');
+            const container = document.getElementById('resume-preview-container');
+            if (!wrapper || !container) return;
+            const availableWidth = wrapper.clientWidth;
+            const resumeWidthPx = 794;
+            zoomLevel = (availableWidth > 0 && availableWidth < resumeWidthPx) ? Number((availableWidth / resumeWidthPx).toFixed(2)) : 1;
+            applyPreviewScale();
+        }
+
+        function applyPreviewScale() {
+            const wrapper = document.getElementById('preview-wrapper');
+            const container = document.getElementById('resume-preview-container');
+            if (!wrapper || !container) return;
+            container.style.transform = `scale(${zoomLevel})`;
+            const scaledHeight = container.offsetHeight * zoomLevel;
+            if (scaledHeight > 0) wrapper.style.height = `${scaledHeight + 16}px`;
+        }
+
+        function startApp() {
+            document.getElementById('landing-page-view').classList.add('hidden');
+            document.getElementById('app-workspace-view').classList.remove('hidden');
+            initGallery();
+            syncDataToForm();
+            updateResume();
+            setTimeout(autoScalePreview, 50);
+        }
+
+        function goToHome() {
+            document.getElementById('app-workspace-view').classList.add('hidden');
+            document.getElementById('landing-page-view').classList.remove('hidden');
+        }
+
+        function switchFormTab(tabName) {
+            ['personal', 'experience', 'education', 'skills', 'more'].forEach(t => {
+                document.getElementById(`form-tab-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).className = "px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap";
+            });
+            document.getElementById(`form-tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabName}`).className = "px-3 py-2.5 font-bold border-b-2 border-teal-600 text-teal-700 whitespace-nowrap";
+        }
+
+        function initGallery() {
+            const container = document.getElementById('template-gallery-container');
+            container.innerHTML = proLayouts.map(l => {
+                const isActive = activeLayoutId === l.id;
+                return `<button type="button" onclick="selectLayout(${l.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${isActive ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${isActive ? '#2dd4bf' : l.primary};"></span><span>${l.name}</span></button>`;
+            }).join('');
+        }
+
+        function selectLayout(id) {
+            activeLayoutId = id;
+            const layout = proLayouts.find(l => l.id === id);
+            document.getElementById('active-template-badge').innerText = layout.name;
+            initGallery();
+            updateResume();
+        }
+
+        function loadSelectedSample() { loadSampleData(document.getElementById('sample-profile-select').value); }
+        function loadSampleData(key) {
+            const sample = samples[key] || samples.all;
+            resumeData.fullname = sample.fullname;
+            resumeData.jobtitle = sample.jobtitle;
+            resumeData.location = sample.location;
+            resumeData.summary = sample.summary;
+            syncDataToForm();
+            updateResume();
+        }
+
+        function syncDataToForm() {
+            document.getElementById('inp-fullname').value = resumeData.fullname;
+            document.getElementById('inp-jobtitle').value = resumeData.jobtitle;
+            document.getElementById('inp-email').value = resumeData.email;
+            document.getElementById('inp-phone').value = resumeData.phone;
+            document.getElementById('inp-location').value = resumeData.location;
+            document.getElementById('inp-linkedin').value = resumeData.linkedin;
+            document.getElementById('inp-summary').value = resumeData.summary;
+            document.getElementById('inp-skills').value = resumeData.skills.join(', ');
+            document.getElementById('inp-interests').value = resumeData.interests.join(', ');
+            if (resumeData.photo) {
+                document.getElementById('photo-preview').src = resumeData.photo;
+                document.getElementById('photo-preview').classList.remove('hidden');
+                document.getElementById('photo-placeholder').classList.add('hidden');
+            }
+            renderDynamicLists();
+        }
+
+        function renderDynamicLists() {
+            document.getElementById('experience-list').innerHTML = resumeData.experiences.map((exp, idx) => `<div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-xs"><div class="flex justify-between"><input type="text" value="${exp.role}" oninput="resumeData.experiences[${idx}].role=this.value; updateResume();" class="font-bold bg-transparent w-2/3 border-b"><button onclick="resumeData.experiences.splice(${idx},1); renderDynamicLists(); updateResume();" class="text-rose-500"><i class="fa-solid fa-trash"></i></button></div><div class="grid grid-cols-2 gap-1"><input type="text" value="${exp.company}" oninput="resumeData.experiences[${idx}].company=this.value; updateResume();" class="p-1 border rounded bg-white"><input type="text" value="${exp.duration}" oninput="resumeData.experiences[${idx}].duration=this.value; updateResume();" class="p-1 border rounded bg-white"></div><textarea rows="2" oninput="resumeData.experiences[${idx}].details=this.value; updateResume();" class="w-full p-1 border rounded bg-white">${exp.details}</textarea></div>`).join('');
+            document.getElementById('education-list').innerHTML = resumeData.education.map((edu, idx) => `<div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-xs"><div class="flex justify-between"><input type="text" value="${edu.degree}" oninput="resumeData.education[${idx}].degree=this.value; updateResume();" class="font-bold bg-transparent w-2/3 border-b"><button onclick="resumeData.education.splice(${idx},1); renderDynamicLists(); updateResume();" class="text-rose-500"><i class="fa-solid fa-trash"></i></button></div><div class="grid grid-cols-2 gap-1"><input type="text" value="${edu.school}" oninput="resumeData.education[${idx}].school=this.value; updateResume();" class="p-1 border rounded bg-white"><input type="text" value="${edu.duration}" oninput="resumeData.education[${idx}].duration=this.value; updateResume();" class="p-1 border rounded bg-white"></div></div>`).join('');
+            document.getElementById('projects-list').innerHTML = resumeData.projects.map((proj, idx) => `<div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-xs"><div class="flex justify-between"><input type="text" value="${proj.title}" oninput="resumeData.projects[${idx}].title=this.value; updateResume();" class="font-bold bg-transparent w-2/3 border-b"><button onclick="resumeData.projects.splice(${idx},1); renderDynamicLists(); updateResume();" class="text-rose-500"><i class="fa-solid fa-trash"></i></button></div><textarea rows="2" oninput="resumeData.projects[${idx}].desc=this.value; updateResume();" class="w-full p-1 border rounded bg-white">${proj.desc}</textarea></div>`).join('');
+        }
+
+        function addExperience() { resumeData.experiences.push({ role: 'New Role', company: 'Company', duration: 'Year', details: 'Key tasks and outcomes.' }); renderDynamicLists(); updateResume(); }
+        function addEducation() { resumeData.education.push({ degree: 'Degree', school: 'School/College', duration: 'Year' }); renderDynamicLists(); updateResume(); }
+        function addProject() { resumeData.projects.push({ title: 'Project Title', desc: 'Short summary.' }); renderDynamicLists(); updateResume(); }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    resumeData.photo = evt.target.result;
+                    document.getElementById('photo-preview').src = resumeData.photo;
+                    document.getElementById('photo-preview').classList.remove('hidden');
+                    document.getElementById('photo-placeholder').classList.add('hidden');
+                    updateResume();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removePhoto() {
+            resumeData.photo = '';
+            document.getElementById('photo-preview').src = '';
+            document.getElementById('photo-preview').classList.add('hidden');
+            document.getElementById('photo-placeholder').classList.remove('hidden');
+            updateResume();
+        }
+
+        function updateResume() {
+            resumeData.fullname = document.getElementById('inp-fullname').value;
+            resumeData.jobtitle = document.getElementById('inp-jobtitle').value;
+            resumeData.email = document.getElementById('inp-email').value;
+            resumeData.phone = document.getElementById('inp-phone').value;
+            resumeData.location = document.getElementById('inp-location').value;
+            resumeData.linkedin = document.getElementById('inp-linkedin').value;
+            resumeData.summary = document.getElementById('inp-summary').value;
+
+            const rawSkills = document.getElementById('inp-skills').value;
+            if (rawSkills) resumeData.skills = rawSkills.split(',').map(s => s.trim()).filter(Boolean);
+
+            const rawInterests = document.getElementById('inp-interests').value;
+            if (rawInterests) resumeData.interests = rawInterests.split(',').map(s => s.trim()).filter(Boolean);
+
+            const checkedLangs = [];
+            document.querySelectorAll('.lang-chk').forEach(chk => { if (chk.checked) checkedLangs.push(chk.value); });
+            resumeData.languages = checkedLangs;
+
+            const typeSel = document.getElementById('resume-type-select');
+            const pill = document.getElementById('active-type-pill');
+            if (typeSel && pill) pill.innerText = typeSel.options[typeSel.selectedIndex].text;
+
+            saveDraft();
+            updateATSUi();
+            renderRenderTarget();
+            applyPreviewScale();
+        }
+
+        function renderFormatSections(resumeType, l, t) {
+            const expHtml = `<div class="space-y-2.5">${resumeData.experiences.map(e => `<div><div class="flex justify-between font-bold"><span>${e.role} — ${e.company}</span><span class="text-slate-500 text-[11px]">${e.duration}</span></div><p class="text-slate-600 mt-0.5">${e.details}</p></div>`).join('')}</div>`;
+            const skillsHtml = `<div class="flex flex-wrap gap-1.5">${resumeData.skills.map(s => `<span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-900 border border-teal-200 text-[10px] font-semibold">${s}</span>`).join('')}</div>`;
+            const eduHtml = `<div class="space-y-1.5">${resumeData.education.map(ed => `<div class="flex justify-between"><span><strong>${ed.degree}</strong> — ${ed.school}</span><span class="text-slate-500 text-[11px]">${ed.duration}</span></div>`).join('')}</div>`;
+            const projHtml = `<div class="space-y-1.5">${resumeData.projects.map(p => `<div><strong>${p.title}:</strong> <span class="text-slate-600">${p.desc}</span></div>`).join('')}</div>`;
+
+            if (resumeType === 'hybrid') {
+                return `<div class="p-3 rounded-lg bg-teal-50/70 border border-teal-200 mb-3"><div class="text-[10px] font-bold uppercase tracking-wider text-teal-800 mb-1.5">Hybrid Format • Core Skills + Experience</div>${skillsHtml}</div><div class="grid grid-cols-12 gap-4"><div class="col-span-7 space-y-2"><h3 class="font-bold uppercase text-xs" style="color:${l.primary};">${t.secExp}</h3>${expHtml}</div><div class="col-span-5 space-y-3"><h3 class="font-bold uppercase text-xs" style="color:${l.primary};">${t.secProj}</h3>${projHtml}<h3 class="font-bold uppercase text-xs pt-2" style="color:${l.primary};">${t.secEdu}</h3>${eduHtml}</div></div>`;
+            }
+            if (resumeType === 'functional') {
+                return `<div class="space-y-4"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secSkills}</h3>${skillsHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secProj}</h3>${projHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secEdu}</h3>${eduHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secExp}</h3>${expHtml}</div></div>`;
+            }
+            if (resumeType === 'fresher') {
+                return `<div class="space-y-4"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secEdu}</h3>${eduHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secProj}</h3>${projHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secSkills}</h3>${skillsHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secExp}</h3>${expHtml}</div></div>`;
+            }
+            if (resumeType === 'academic') {
+                return `<div class="space-y-4"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secEdu}</h3>${eduHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">Research & ${t.secProj}</h3>${projHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secExp}</h3>${expHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secSkills}</h3>${skillsHtml}</div></div>`;
+            }
+            if (resumeType === 'executive') {
+                return `<div class="space-y-4"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">Leadership & ${t.secExp}</h3>${expHtml}</div><div class="grid grid-cols-2 gap-4"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secSkills}</h3>${skillsHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secEdu}</h3>${eduHtml}</div></div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secProj}</h3>${projHtml}</div></div>`;
+            }
+            return `<div class="space-y-4"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secExp}</h3>${expHtml}</div><div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-200"><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secEdu}</h3>${eduHtml}</div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secSkills}</h3>${skillsHtml}</div></div><div><h3 class="font-bold uppercase text-xs mb-1.5" style="color:${l.primary};">${t.secProj}</h3>${projHtml}</div></div>`;
+        }
+
+        function renderRenderTarget() {
+            const target = document.getElementById('resume-render-target');
+            const l = proLayouts.find(item => item.id === activeLayoutId) || proLayouts[0];
+            const t = labels;
+            const resumeType = document.getElementById('resume-type-select')?.value || 'all';
+            const formatLabel = document.getElementById('resume-type-select')?.selectedOptions[0]?.text || 'Standard Resume';
+
+            const photoHTML = resumeData.photo
+                ? `<div class="w-20 h-20 rounded-full border-2 border-white shadow-md overflow-hidden shrink-0"><img src="${resumeData.photo}" class="w-full h-full object-cover"></div>`
+                : '';
+
+            if (resumeType === 'ats') {
+                target.innerHTML = `<div class="p-9 font-sans text-black bg-white space-y-4" style="min-height:297mm;"><div class="border-b-2 border-black pb-3"><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-2xl font-bold uppercase">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-sm font-semibold">${resumeData.jobtitle}</p><p class="text-xs mt-1">${resumeData.email} | ${resumeData.phone} | ${resumeData.location} | ${resumeData.linkedin}</p></div><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-xs leading-relaxed">${resumeData.summary}</p>${renderFormatSections(resumeType, { primary: '#000000' }, t)}</div>`;
+                return;
+            }
+
+            if (l.mode === 'classic') {
+                target.innerHTML = `<div class="bg-white" style="min-height:297mm;"><div class="px-8 py-6 text-white flex items-center justify-between gap-4" style="background:${l.dark};"><div class="flex items-center gap-4">${photoHTML}<div><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-2xl font-black tracking-wide">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-xs text-teal-300 font-semibold">${resumeData.jobtitle}</p><p class="text-[11px] text-slate-300 mt-1.5">${resumeData.email} • ${resumeData.phone} • ${resumeData.location}</p></div></div><span class="text-[10px] uppercase tracking-wider bg-teal-500/20 text-teal-200 border border-teal-400/30 px-2.5 py-1 rounded-full">${formatLabel}</span></div><div class="p-8 space-y-5 text-xs"><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-slate-700 leading-relaxed bg-teal-50/70 p-3 rounded-lg border-l-4" style="border-color:${l.primary};">${resumeData.summary}</p>${renderFormatSections(resumeType, l, t)}</div></div>`;
+                return;
+            }
+
+            if (l.mode === 'editorial') {
+                target.innerHTML = `<div class="p-10 bg-white text-slate-800 space-y-6 text-xs" style="min-height:297mm;"><div class="text-center border-b-2 pb-5" style="border-color:${l.primary};">${resumeData.photo ? `<img src="${resumeData.photo}" class="w-20 h-20 rounded-full object-cover mx-auto mb-3 border">` : ''}<h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="font-editorial text-3xl font-bold text-slate-900">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-xs uppercase tracking-[0.2em] text-teal-700 font-bold mt-1">${resumeData.jobtitle}</p><p class="text-[11px] text-slate-500 mt-2">${resumeData.email} | ${resumeData.phone} | ${resumeData.location}</p></div><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-xs text-center italic text-slate-600 max-w-2xl mx-auto">${resumeData.summary}</p>${renderFormatSections(resumeType, l, t)}</div>`;
+                return;
+            }
+
+            if (l.mode === 'split') {
+                target.innerHTML = `<div class="grid grid-cols-12 bg-white text-xs" style="min-height:297mm;"><div class="col-span-4 bg-slate-50 p-6 border-r border-slate-200 space-y-5">${photoHTML}<div><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-lg font-black text-slate-900">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-[11px] font-bold text-teal-700">${resumeData.jobtitle}</p></div><div class="space-y-1.5 text-[11px] text-slate-600"><div>${resumeData.email}</div><div>${resumeData.phone}</div><div>${resumeData.location}</div></div><div class="text-[10px] font-semibold text-teal-800 bg-teal-50 px-2 py-1 rounded">${formatLabel}</div></div><div class="col-span-8 p-7 space-y-5"><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-slate-600 leading-relaxed">${resumeData.summary}</p>${renderFormatSections(resumeType, l, t)}</div></div>`;
+                return;
+            }
+
+            if (l.mode === 'banner') {
+                target.innerHTML = `<div class="p-7 bg-white space-y-5 text-xs" style="min-height:297mm;"><div class="rounded-2xl p-6 text-white flex items-center justify-between gap-4" style="background:${l.dark};"><div class="flex items-center gap-4">${photoHTML}<div><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-2xl font-black">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-xs font-mono text-sky-300">${resumeData.jobtitle}</p></div></div><div class="text-right text-[10px] font-mono text-slate-300 space-y-1"><div>${resumeData.email}</div><div>${resumeData.phone}</div><div>${resumeData.linkedin}</div></div></div><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="font-mono text-[11px] bg-slate-900 text-sky-200 p-3.5 rounded-xl">${resumeData.summary}</p>${renderFormatSections(resumeType, l, t)}</div>`;
+                return;
+            }
+
+            if (l.mode === 'swiss') {
+                target.innerHTML = `<div class="p-10 bg-white text-slate-900 space-y-6 text-xs" style="min-height:297mm;"><div class="flex justify-between items-start border-b-2 border-slate-900 pb-4"><div><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-4xl font-light tracking-tight">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-xs text-slate-500 mt-1">${resumeData.jobtitle}</p></div><div class="text-right text-[11px] text-slate-500">${resumeData.email}<br>${resumeData.phone}<br>${resumeData.location}</div></div><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-slate-700 leading-relaxed">${resumeData.summary}</p>${renderFormatSections(resumeType, { primary: '#334155' }, t)}</div>`;
+                return;
+            }
+
+            if (l.mode === 'sidebar') {
+                target.innerHTML = `<div class="grid grid-cols-12 bg-white text-xs" style="min-height:297mm;"><div class="col-span-4 p-6 text-white space-y-5" style="background:${l.dark};"><div class="text-center">${photoHTML ? `<div class="flex justify-center mb-3">${photoHTML}</div>` : ''}<h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-lg font-black">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-[11px] text-teal-300 mt-0.5">${resumeData.jobtitle}</p></div><div class="space-y-1.5 text-[11px] text-slate-300 border-t border-slate-700 pt-4"><div>${resumeData.email}</div><div>${resumeData.phone}</div><div>${resumeData.location}</div></div><div class="border-t border-slate-700 pt-4"><h3 class="text-[10px] font-bold uppercase tracking-widest text-teal-300 mb-1">${t.secLang}</h3><p class="text-[11px] text-slate-300">${resumeData.languages.join(', ')}</p></div><div class="text-[10px] font-semibold text-teal-200 bg-slate-800 px-2 py-1 rounded">${formatLabel}</div></div><div class="col-span-8 p-8 space-y-5"><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-slate-600 leading-relaxed border-b pb-4">${resumeData.summary}</p>${renderFormatSections(resumeType, { primary: '#0f172a' }, t)}</div></div>`;
+                return;
+            }
+
+            if (l.mode === 'timeline') {
+                target.innerHTML = `<div class="p-8 bg-white space-y-5 text-xs" style="min-height:297mm;"><div class="flex items-center justify-between border-b-4 pb-4" style="border-color:${l.primary};"><div class="flex items-center gap-4">${photoHTML}<div><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-2xl font-black text-slate-900">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-xs font-bold text-teal-700">${resumeData.jobtitle}</p></div></div><div class="text-[11px] text-slate-500 text-right">${resumeData.email}<br>${resumeData.phone}</div></div><p contenteditable="true" onblur="resumeData.summary=this.innerText" class="text-slate-700 bg-teal-50/70 p-3 rounded-lg">${resumeData.summary}</p>${renderFormatSections(resumeType, { primary: '#0d9488' }, t)}</div>`;
+                return;
+            }
+
+            target.innerHTML = `<div class="bg-white text-xs" style="min-height:297mm;"><div class="h-3 w-full" style="background:linear-gradient(90deg, ${l.dark}, ${l.accent});"></div><div class="p-8 space-y-5"><div class="flex items-center justify-between gap-4"><div class="flex items-center gap-4">${photoHTML}<div><h1 contenteditable="true" onblur="resumeData.fullname=this.innerText" class="text-2xl font-black text-indigo-950">${resumeData.fullname}</h1><p contenteditable="true" onblur="resumeData.jobtitle=this.innerText" class="text-xs font-bold text-indigo-600">${resumeData.jobtitle}</p></div></div><div class="text-[11px] text-slate-500 text-right">${resumeData.email}<br>${resumeData.phone}<br>${resumeData.location}</div></div><div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-slate-700" contenteditable="true" onblur="resumeData.summary=this.innerText">${resumeData.summary}</div>${renderFormatSections(resumeType, { primary: '#312e81' }, t)}</div></div>`;
+        }
+
+        function zoomResume(dir) { zoomLevel = Math.max(0.35, Math.min(1.4, Number((zoomLevel + (dir * 0.1)).toFixed(2)))); applyPreviewScale(); }
+        function resetZoom() { autoScalePreview(); }
+
+        function triggerExportWithAdTimer() {
+            window.print();
+        }
+
+        window.addEventListener('resize', autoScalePreview);
+        window.onload = function() { loadDraft(); syncDataToForm(); updateResume(); autoScalePreview(); };
+    </script>
+</body>
+</html>
