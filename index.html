@@ -65,15 +65,35 @@
         [contenteditable="true"]:hover { background-color: rgba(13, 148, 136, 0.08); box-shadow: 0 0 0 1px dashed var(--accent-main); }
         [contenteditable="true"]:focus { background-color: rgba(13, 148, 136, 0.14); box-shadow: 0 0 0 2px var(--accent-main); padding: 0 4px; }
 
-       @media print {
+        #print-clean-root { display: none; }
+
+        @media print {
             @page { size: A4 portrait; margin: 0mm; }
-            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            body > *:not(#app-workspace-view) { display: none !important; }
-            iframe { display: none !important; }
-            .no-print { display: none !important; }
-            [contenteditable="true"]:hover, [contenteditable="true"]:focus { background-color: transparent !important; box-shadow: none !important; }
-            #preview-wrapper { height: auto !important; overflow: visible !important; }
-            #resume-preview-container { box-shadow: none !important; border: none !important; width: 210mm !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; transform: scale(1) !important; }
+            html, body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body > *:not(#print-clean-root) { display: none !important; }
+            #print-clean-root {
+                display: block !important;
+                position: static !important;
+                width: 210mm !important;
+                min-height: 297mm !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            #print-clean-root * {
+                box-shadow: none !important;
+            }
+            [contenteditable="true"]:hover, [contenteditable="true"]:focus {
+                background-color: transparent !important;
+                box-shadow: none !important;
+            }
         }
     </style>
 </head>
@@ -629,6 +649,38 @@
         function resetZoom() { autoScalePreview(); }
 
         function triggerExportWithAdTimer() {
+            const source = document.getElementById('resume-preview-container');
+            if (!source) { window.print(); return; }
+
+            const oldRoot = document.getElementById('print-clean-root');
+            if (oldRoot) oldRoot.remove();
+
+            const printRoot = document.createElement('div');
+            printRoot.id = 'print-clean-root';
+
+            const clone = source.cloneNode(true);
+            clone.removeAttribute('id');
+            clone.style.transform = 'scale(1)';
+            clone.style.transformOrigin = 'top left';
+            clone.style.width = '210mm';
+            clone.style.maxWidth = '100%';
+            clone.style.margin = '0';
+            clone.style.border = 'none';
+            clone.style.boxShadow = 'none';
+
+            printRoot.appendChild(clone);
+            document.body.appendChild(printRoot);
+
+            let cleaned = false;
+            const cleanup = () => {
+                if (cleaned) return;
+                cleaned = true;
+                printRoot.remove();
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            setTimeout(cleanup, 3000);
+
             window.print();
         }
 
