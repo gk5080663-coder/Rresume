@@ -65,9 +65,11 @@
         [contenteditable="true"]:hover { background-color: rgba(13, 148, 136, 0.08); box-shadow: 0 0 0 1px dashed var(--accent-main); }
         [contenteditable="true"]:focus { background-color: rgba(13, 148, 136, 0.14); box-shadow: 0 0 0 2px var(--accent-main); padding: 0 4px; }
 
-        @media print {
+       @media print {
             @page { size: A4 portrait; margin: 0mm; }
             body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body > *:not(#app-workspace-view) { display: none !important; }
+            iframe { display: none !important; }
             .no-print { display: none !important; }
             [contenteditable="true"]:hover, [contenteditable="true"]:focus { background-color: transparent !important; box-shadow: none !important; }
             #preview-wrapper { height: auto !important; overflow: visible !important; }
